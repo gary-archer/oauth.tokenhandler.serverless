@@ -60,7 +60,6 @@ export class LambdaInstance {
     /*
      * Return the configuration to lambda code
      */
-    /* eslint-disable @typescript-eslint/no-non-null-assertion */
     public getConfiguration(): Configuration {
         return this.configuration!;
     }

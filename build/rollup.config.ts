@@ -7,6 +7,8 @@ import {defineConfig, RollupOptions} from 'rollup';
 import esbuild from 'rollup-plugin-esbuild';
 
 const outputFolder = 'dist';
+
+// dprint-ignore
 const options: RollupOptions = {
 
     input: './src/lambda/wildcard.ts',

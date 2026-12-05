@@ -1,7 +1,7 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult} from 'aws-lambda';
-import {LoggerFactory} from '../logging/loggerFactory';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyResult} from 'aws-lambda';
+import type {LoggerFactory} from '../logging/loggerFactory';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * The middleware coded in a class based manner

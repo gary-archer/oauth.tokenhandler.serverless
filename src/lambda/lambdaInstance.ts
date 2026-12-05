@@ -1,13 +1,13 @@
 import middy from '@middy/core';
-import {APIGatewayProxyResult, Context} from 'aws-lambda';
+import type {APIGatewayProxyResult, Context} from 'aws-lambda';
 import fs from 'fs';
-import {Configuration} from '../configuration/configuration';
+import type {Configuration} from '../configuration/configuration';
 import {ResponseWriter} from '../http/responseWriter';
 import {LoggerFactory} from '../logging/loggerFactory';
 import {CorsMiddleware} from '../middleware/corsMiddleware';
 import {ExceptionMiddleware} from '../middleware/exceptionMiddleware';
 import {LoggerMiddleware} from '../middleware/loggerMiddleware';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * A shorthand type for this module

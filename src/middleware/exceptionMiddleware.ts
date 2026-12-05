@@ -1,6 +1,6 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 import middy from '@middy/core';
-import {Configuration} from '../configuration/configuration';
+import type {Configuration} from '../configuration/configuration';
 import {ClientError} from '../errors/clientError';
 import {ErrorCodes} from '../errors/errorCodes';
 import {ErrorUtils} from '../errors/errorUtils';
@@ -8,7 +8,7 @@ import {ServerError} from '../errors/serverError';
 import {CookieProcessor} from '../http/cookieProcessor';
 import {ResponseWriter} from '../http/responseWriter';
 import {LoggerFactory} from '../logging/loggerFactory';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * The exception middleware coded in a class based manner

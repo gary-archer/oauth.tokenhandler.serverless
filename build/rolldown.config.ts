@@ -1,15 +1,17 @@
-import commonjs from '@rollup/plugin-commonjs';
-import {nodeResolve} from '@rollup/plugin-node-resolve';
-import terser from '@rollup/plugin-terser';
 import {builtinModules} from 'module';
 import path from 'path';
-import {defineConfig, RollupOptions} from 'rollup';
-import esbuild from 'rollup-plugin-esbuild';
+import {defineConfig, type RolldownOptions} from 'rolldown';
 
 const outputFolder = 'dist';
 
 // dprint-ignore
-const options: RollupOptions = {
+const options: RolldownOptions = {
+
+    platform: 'node',
+
+    transform: {
+        target: 'es2025',
+    },
 
     input: './src/lambda/wildcard.ts',
     output: {
@@ -17,6 +19,9 @@ const options: RollupOptions = {
         // Output ECMAScript modules
         dir: outputFolder,
         format: 'esm',
+        minify: true,
+
+        // Set the chunk name for the lambda
         entryFileNames: 'wildcard.js',
 
         // Enable source maps and use correct paths to support debugging
@@ -36,26 +41,6 @@ const options: RollupOptions = {
     watch: {
         clearScreen: false,
     },
-
-    plugins: [
-
-        // Use Node.js resolution for node_modules
-        nodeResolve({
-            preferBuiltins: true,
-        }),
-
-        // Convert any commonjs libraries from the node_modules folder to ECMAScript
-        commonjs(),
-
-        // Use esbuild as an up to date plugin for building typescript code
-        esbuild({
-            tsconfig: './tsconfig.json',
-            target: 'es2022',
-        }),
-
-        // Minimize release bundles
-        terser(),
-    ],
 };
 
 export default defineConfig(options);

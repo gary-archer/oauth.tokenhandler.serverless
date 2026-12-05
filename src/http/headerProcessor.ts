@@ -1,5 +1,5 @@
 import {parseCookie} from 'cookie';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * A utility to deal with lambda header formats

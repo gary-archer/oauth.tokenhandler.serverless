@@ -1,9 +1,9 @@
-import {CookieConfiguration} from './cookieConfiguration';
-import {CorsConfiguration} from './corsConfiguration';
-import {HostConfiguration} from './hostConfiguration';
-import {LoggingConfiguration} from './loggingConfiguration';
-import {OAuthAgentConfiguration} from './oauthAgentConfiguration';
-import {ApiRouteConfiguration} from './apiRouteConfiguration';
+import type {CookieConfiguration} from './cookieConfiguration';
+import type {CorsConfiguration} from './corsConfiguration';
+import type {HostConfiguration} from './hostConfiguration';
+import type {LoggingConfiguration} from './loggingConfiguration';
+import type {OAuthAgentConfiguration} from './oauthAgentConfiguration';
+import type {ApiRouteConfiguration} from './apiRouteConfiguration';
 
 /*
  * The overall configuration

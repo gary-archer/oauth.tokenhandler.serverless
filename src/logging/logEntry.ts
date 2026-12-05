@@ -3,7 +3,7 @@ import {ClientError} from '../errors/clientError';
 import {ServerError} from '../errors/serverError';
 import {HeaderProcessor} from '../http/headerProcessor';
 import {PathProcessor} from '../http/pathProcessor';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 import {TextValidator} from '../utilities/textValidator';
 import {LogEntryData} from './logEntryData';
 

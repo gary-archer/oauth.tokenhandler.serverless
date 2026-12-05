@@ -12,7 +12,7 @@
     "lint": "oxlint . && dprint check **/*.ts",
     "start": "./start.sh",
     "test": "test/cookie-lifecycle.sh",
-    "build": "rm -rf dist && NODE_OPTIONS='--import tsx' npx rollup --config build/rollup.config.ts",
+    "build": "rm -rf dist && rolldown --config build/rolldown.config.ts",
     "deployDev": "./deploy.sh dev",
     "deploy": "./deploy.sh deployed",
     "removeDev": "sls remove --stage dev",

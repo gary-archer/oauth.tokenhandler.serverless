@@ -1,5 +1,5 @@
-import {OAuthAgentApiConfiguration} from './oauthAgentApiConfiguration';
-import {OAuthAgentClientConfiguration} from './oauthAgentClientConfiguration';
+import type {OAuthAgentApiConfiguration} from './oauthAgentApiConfiguration';
+import type {OAuthAgentClientConfiguration} from './oauthAgentClientConfiguration';
 
 /*
  * A holder for OAuth Agent settings

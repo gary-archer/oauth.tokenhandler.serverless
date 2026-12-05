@@ -1,5 +1,5 @@
-import {createRemoteJWKSet, JWTPayload, jwtVerify, JWTVerifyOptions} from 'jose';
-import {OAuthAgentConfiguration} from '../configuration/oauthAgentConfiguration';
+import {createRemoteJWKSet, type JWTPayload, jwtVerify, type JWTVerifyOptions} from 'jose';
+import type {OAuthAgentConfiguration} from '../configuration/oauthAgentConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 import {QueryProcessor} from '../http/queryProcessor';
 import {OAuthLoginState} from './oauthLoginState';

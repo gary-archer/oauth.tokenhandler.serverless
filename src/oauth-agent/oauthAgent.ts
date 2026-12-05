@@ -1,13 +1,13 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
-import {CookieConfiguration} from '../configuration/cookieConfiguration';
-import {OAuthAgentConfiguration} from '../configuration/oauthAgentConfiguration';
+import type {APIGatewayProxyResult} from 'aws-lambda';
+import type {CookieConfiguration} from '../configuration/cookieConfiguration';
+import type {OAuthAgentConfiguration} from '../configuration/oauthAgentConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 import {CookieProcessor} from '../http/cookieProcessor';
 import {FormProcessor} from '../http/formProcessor';
 import {ResponseWriter} from '../http/responseWriter';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 import {AuthorizationServerClient} from './authorizationServerClient';
-import {EndLoginResponse} from './endLoginResponse';
+import type {EndLoginResponse} from './endLoginResponse';
 
 /*
  * The entry point for OAuth Agent handling

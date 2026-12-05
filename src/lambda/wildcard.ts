@@ -1,10 +1,10 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 import {ErrorUtils} from '../errors/errorUtils';
 import {PathProcessor} from '../http/pathProcessor';
 import {ResponseWriter} from '../http/responseWriter';
 import {OAuthAgent} from '../oauth-agent/oauthAgent';
 import {OAuthProxy} from '../oauth-proxy/oauthProxy';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 import {LambdaInstance} from './lambdaInstance';
 
 /*

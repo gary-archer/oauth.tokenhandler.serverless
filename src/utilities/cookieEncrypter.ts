@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import {CookieConfiguration} from '../configuration/cookieConfiguration';
+import type {CookieConfiguration} from '../configuration/cookieConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 
 const GCM_IV_SIZE = 12;

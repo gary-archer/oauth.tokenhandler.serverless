@@ -1,4 +1,4 @@
-import {LoggingConfiguration} from '../configuration/loggingConfiguration';
+import type {LoggingConfiguration} from '../configuration/loggingConfiguration';
 import {ClientError} from '../errors/clientError';
 import {ErrorUtils} from '../errors/errorUtils';
 import {LogEntry} from './logEntry';

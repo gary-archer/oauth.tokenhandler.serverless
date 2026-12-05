@@ -47,7 +47,7 @@ if [ "$NODE_EXTRA_CA_CERTS" == '' ]; then
 fi
 
 #
-# Run rollup in watch mode and serverless offline to receive HTTP requests
+# Run in watch mode and serverless offline to receive HTTP requests
 #
 rm -rf dist 2>/dev/null
 npx tsx tools/start.ts

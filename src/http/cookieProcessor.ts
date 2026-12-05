@@ -1,8 +1,8 @@
-import {SerializeOptions, stringifySetCookie} from 'cookie';
-import {CookieConfiguration} from '../configuration/cookieConfiguration';
+import {type SerializeOptions, stringifySetCookie} from 'cookie';
+import type {CookieConfiguration} from '../configuration/cookieConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 import {CookieEncrypter} from '../utilities/cookieEncrypter';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 import {HeaderProcessor} from './headerProcessor';
 
 const STATE_COOKIE   = 'state';

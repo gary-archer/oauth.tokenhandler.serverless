@@ -1,11 +1,11 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
-import {ApiRouteConfiguration} from '../configuration/apiRouteConfiguration';
-import {CookieConfiguration} from '../configuration/cookieConfiguration';
+import type {APIGatewayProxyResult} from 'aws-lambda';
+import type {ApiRouteConfiguration} from '../configuration/apiRouteConfiguration';
+import type {CookieConfiguration} from '../configuration/cookieConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 import {CookieProcessor} from '../http/cookieProcessor';
 import {PathProcessor} from '../http/pathProcessor';
 import {ResponseWriter} from '../http/responseWriter';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * Manage HTTP forwarding of API requests with a JWT access token

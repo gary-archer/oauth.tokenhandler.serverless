@@ -1,5 +1,5 @@
-import {ApiRouteConfiguration} from '../configuration/apiRouteConfiguration';
-import {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
+import type {ApiRouteConfiguration} from '../configuration/apiRouteConfiguration';
+import type {APIGatewayProxyExtendedEvent} from '../utilities/apiGatewayProxyExtendedEvent';
 
 /*
  * A utility to deal with paths

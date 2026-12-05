@@ -1,4 +1,4 @@
-import {APIGatewayProxyResult} from 'aws-lambda';
+import type {APIGatewayProxyResult} from 'aws-lambda';
 
 /*
  * A utility to write REST responses from objects and deal with common aspects

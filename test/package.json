@@ -9,7 +9,7 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "tough-cookie": "6.0.2"
+    "@playwright/test": "1.66.1",
+    "tough-cookie": "6.1.1"
   }
 }

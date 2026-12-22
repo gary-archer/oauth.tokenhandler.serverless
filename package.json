@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@middy/core": "^7.9.2",
-    "cookie": "^1.1.1",
+    "cookie": "^2.0.2",
     "jose": "^6.3.1"
   },
   "devDependencies": {

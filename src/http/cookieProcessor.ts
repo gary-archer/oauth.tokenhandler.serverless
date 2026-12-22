@@ -1,4 +1,4 @@
-import {type SerializeOptions, stringifySetCookie} from 'cookie';
+import {type SetCookie, stringifySetCookie} from 'cookie';
 import type {CookieConfiguration} from '../configuration/cookieConfiguration';
 import {ErrorUtils} from '../errors/errorUtils';
 import {CookieEncrypter} from '../utilities/cookieEncrypter';
@@ -31,7 +31,7 @@ export class CookieProcessor {
 
         const name = this.getCookieName(STATE_COOKIE);
         const value = this.encrypter.encryptCookie(JSON.stringify(data));
-        return stringifySetCookie(name, value, this.getCookieOptions(STATE_COOKIE));
+        return stringifySetCookie(this.getCookieOptions(STATE_COOKIE, name, value));
     }
 
     /*
@@ -57,7 +57,7 @@ export class CookieProcessor {
 
         const name = this.getCookieName(REFRESH_COOKIE);
         const value = this.encrypter.encryptCookie(refreshToken);
-        return stringifySetCookie(name, value, this.getCookieOptions(REFRESH_COOKIE));
+        return stringifySetCookie(this.getCookieOptions(REFRESH_COOKIE, name, value));
     }
 
     /*
@@ -81,7 +81,7 @@ export class CookieProcessor {
 
         const name = this.getCookieName(ACCESS_COOKIE);
         const value = this.encrypter.encryptCookie(accessToken);
-        return stringifySetCookie(name, value, this.getCookieOptions(ACCESS_COOKIE));
+        return stringifySetCookie(this.getCookieOptions(ACCESS_COOKIE, name, value));
     }
 
     /*
@@ -111,7 +111,7 @@ export class CookieProcessor {
 
         const name = this.getCookieName(ID_COOKIE);
         const value = this.encrypter.encryptCookie(parts[1]);
-        return stringifySetCookie(name, value, this.getCookieOptions(ID_COOKIE));
+        return stringifySetCookie(this.getCookieOptions(ID_COOKIE, name, value));
     }
 
     /*
@@ -141,7 +141,7 @@ export class CookieProcessor {
      * Clear the temporary state cookie used during login
      */
     public expireStateCookie(): string {
-        return stringifySetCookie(this.getCookieName(STATE_COOKIE), '', this.getExpireCookieOptions(STATE_COOKIE));
+        return stringifySetCookie(this.getExpireCookieOptions(STATE_COOKIE, this.getCookieName(STATE_COOKIE), ''));
     }
 
     /*
@@ -150,9 +150,9 @@ export class CookieProcessor {
     public expireAllCookies(): string[] {
 
         return [
-            stringifySetCookie(this.getCookieName(REFRESH_COOKIE), '', this.getExpireCookieOptions(REFRESH_COOKIE)),
-            stringifySetCookie(this.getCookieName(ACCESS_COOKIE),  '', this.getExpireCookieOptions(ACCESS_COOKIE)),
-            stringifySetCookie(this.getCookieName(ID_COOKIE),      '', this.getExpireCookieOptions(ID_COOKIE)),
+            stringifySetCookie(this.getExpireCookieOptions(REFRESH_COOKIE, this.getCookieName(REFRESH_COOKIE), '')),
+            stringifySetCookie(this.getExpireCookieOptions(ACCESS_COOKIE, this.getCookieName(ACCESS_COOKIE),  '')),
+            stringifySetCookie(this.getExpireCookieOptions(ID_COOKIE, this.getCookieName(ID_COOKIE), '')),
         ];
     }
 
@@ -166,9 +166,12 @@ export class CookieProcessor {
     /*
      * All cookies use largely identical options
      */
-    private getCookieOptions(type: string): SerializeOptions {
+    private getCookieOptions(type: string, name: string, value: string): SetCookie {
 
         return {
+
+            name,
+            value,
 
             // The cookie cannot be read by Javascript code
             httpOnly: true,
@@ -214,9 +217,9 @@ export class CookieProcessor {
     /*
      * Get options when expiring a cookie
      */
-    private getExpireCookieOptions(type: string): SerializeOptions {
+    private getExpireCookieOptions(type: string, name: string, value: string): SetCookie {
 
-        const options = this.getCookieOptions(type);
+        const options = this.getCookieOptions(type, name, value);
         options.expires = new Date(0);
         return options;
     }

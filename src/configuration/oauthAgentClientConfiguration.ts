@@ -6,5 +6,6 @@ export interface OAuthAgentClientConfiguration {
     clientSecret: string;
     redirectUri: string;
     postLogoutRedirectUri: string
+    resource: string
     scope: string
 }

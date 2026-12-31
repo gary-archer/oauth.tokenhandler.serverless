@@ -25,6 +25,7 @@
             "clientSecret": "1jhst3gm7aci5m5g0kb5vfcn0n28n82g2t1fc7d8sfqmgm87capf",
             "redirectUri": "https://www.authsamples.com/spa/callback",
             "postLogoutRedirectUri": "https://www.authsamples.com/spa/loggedout",
+            "resource": "https://api.authsamples.com",
             "scope": "openid profile https://api.authsamples.com/investments"
         }
     },

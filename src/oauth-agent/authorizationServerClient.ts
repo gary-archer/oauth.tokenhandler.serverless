@@ -42,6 +42,13 @@ export class AuthorizationServerClient {
         url += QueryProcessor.createQueryParameter('code_challenge', loginState.getCodeChallenge());
         url += '&';
         url += QueryProcessor.createQueryParameter('code_challenge_method', 'S256');
+
+        if (this.configuration.client.resource) {
+
+            url += '&';
+            url += QueryProcessor.createQueryParameter('scope', this.configuration.client.resource);
+        }
+
         return url;
     }
 

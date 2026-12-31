@@ -46,7 +46,7 @@ export class AuthorizationServerClient {
         if (this.configuration.client.resource) {
 
             url += '&';
-            url += QueryProcessor.createQueryParameter('scope', this.configuration.client.resource);
+            url += QueryProcessor.createQueryParameter('resource', this.configuration.client.resource);
         }
 
         return url;
@@ -64,6 +64,10 @@ export class AuthorizationServerClient {
         formData.append('code', code);
         formData.append('redirect_uri', this.configuration.client.redirectUri);
         formData.append('code_verifier', codeVerifier);
+
+        if (this.configuration.client.resource) {
+            formData.append('resource', this.configuration.client.resource);
+        }
 
         const response = await this.postGrantMessage(formData);
 

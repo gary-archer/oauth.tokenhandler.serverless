@@ -40,7 +40,20 @@ if [ $? -ne 0 ]; then
 fi
 
 #
-# Run in watch mode and serverless offline to receive HTTP requests
+# Generate a cookie encryption key for each deployment 
+#
+export COOKIE_ENCRYPTION_KEY=$(openssl rand 32 | xxd -p -c 64)
+
+#
+# Run an API gateway that provides the token handler's public HTTPS URLs
+#
+./gateway/start.sh
+if [ $? -ne 0 ]; then
+  exit 1
+fi
+
+#
+# Run a utility API that implements both the OAuth Agent and OAuth Proxy roles in serverless offline on HTTP port 8002
 #
 rm -rf dist 2>/dev/null
 npx tsx tools/start.ts

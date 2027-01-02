@@ -16,9 +16,7 @@ const server = spawn(
         '--host',
         '0.0.0.0',
         '--httpPort',
-        '444',
-        '--httpsProtocol',
-        'certs',
+        '8002',
     ],
     {
         stdio: ['ignore', 'pipe', 'pipe'],

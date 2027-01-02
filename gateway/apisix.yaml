@@ -1,0 +1,42 @@
+#
+# Configure SSL wildcard certificates
+#
+ssls:
+  - id: wildcard-cert
+    cert: $env://SERVER_CERT
+    key: $env://SERVER_KEY
+    snis:
+      - "*.authsamples-dev.com"
+
+routes:
+
+  #
+  # Configure hostname based routing to the local token handler's endp;oints
+  #
+  - id: token-handler-route
+    hosts:
+      - bfflocal.authsamples-dev.com
+    uri: "/*"
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8002: 1
+
+  #
+  # A non-web route to the same API, using the API's public URL
+  #
+  - id: api-route
+    hosts:
+      - api.authsamples-dev.com
+    uri: "/investments*"
+    upstream:
+      type: roundrobin
+      nodes:
+        host.docker.internal:8000: 1
+    plugins:
+      proxy-rewrite:
+        regex_uri:
+          - "^/investments/*(.*)"
+          - "/$1"
+
+#END

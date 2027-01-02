@@ -32,7 +32,7 @@
     "apiRoutes": [
         {
             "path": "/investments",
-            "target": "https://api.authsamples.com/investments"
+            "target": "https://api.authsamples-dev.com:444/investments"
         },
         {
             "path": "/oauthuserinfo",

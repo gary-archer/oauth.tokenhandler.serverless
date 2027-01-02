@@ -16,6 +16,7 @@ Your local computer must have the following tools:
 
 - Node.js 26+
 - OpenSSL 3+
+- Docker and Docker Compose
 
 ### Administrator Setup
 
@@ -40,17 +41,12 @@ Some clients may need to configure [HTTPS Trust](https://github.com/gary-archer/
 ./certs/authsamples-dev.ca.crt
 ```
 
-You may also need to grant Node.js permissions to listen on port 444:
-
-```bash
-sudo setcap 'cap_net_bind_service=+ep' $(which node)
-```
-
 ### Develop the Token Handler
 
 Run a utility API that implements both the OAuth Agent and OAuth Proxy roles:
 
 ```bash
+export DOCKERTOKENHANDLER=true
 ./start.sh
 ```
 
@@ -65,6 +61,12 @@ When prompted, install a UI test framework that can do browser logins:
 ```bash
 npx playwright install-deps
 npx playwright install
+```
+
+When finished testing, free local resources:
+
+```bash
+./teardown.sh
 ```
 
 ### Deploy the Token Handler

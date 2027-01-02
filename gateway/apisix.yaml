@@ -11,7 +11,7 @@ ssls:
 routes:
 
   #
-  # Configure hostname based routing to the local token handler's endp;oints
+  # Configure hostname based routing to the local token handler's endpoints
   #
   - id: token-handler-route
     hosts:

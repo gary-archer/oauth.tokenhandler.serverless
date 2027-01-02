@@ -17,6 +17,8 @@ const server = spawn(
         '0.0.0.0',
         '--httpPort',
         '8002',
+        '--lambdaPort',
+        '9002',
     ],
     {
         stdio: ['ignore', 'pipe', 'pipe'],
@@ -35,14 +37,6 @@ server.stdout.on('data', (data: any) => {
     }
 });
 
-server.stderr.on('data', (data: any) => {
-
-    const output = data.toString();
-    if (!output.includes('(λ:')) {
-        process.stdout.write(output);
-    }
-});
-
 /*
  * Run the rolldown bundler in watch mode
  */
@@ -53,10 +47,6 @@ const rolldown = spawn(
     {
         stdio: 'inherit',
         shell: process.platform === 'win32',
-        env: {
-            ...process.env,
-            NODE_OPTIONS: '--import tsx',
-        },
     },
 );
 
